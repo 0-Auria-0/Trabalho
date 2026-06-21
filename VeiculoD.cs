@@ -1,7 +1,8 @@
-﻿using MySql.Data.MySqlClient; 
+﻿using MySql.Data.MySqlClient;
 using System;
 using System.Data;
-using Trabalho;
+
+namespace Trabalho;
 
 public class VeiculoDAL
 {
@@ -48,7 +49,7 @@ public class VeiculoDAL
         MySqlCommand comando = new MySqlCommand("sp_DeleteVeiculo", conexao);
         comando.CommandType = CommandType.StoredProcedure;
 
-        comando.Parameters.AddWithValue("@p_id", id);
+        comando.Parameters.AddWithValue("p_id", id);
 
         conexao.Open();
         comando.ExecuteNonQuery();
